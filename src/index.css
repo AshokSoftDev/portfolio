@@ -1,0 +1,267 @@
+/* ═══════════════════════════════════════════════════════════
+   DESIGN TOKENS & GLOBAL STYLES — Portfolio of Ashok S
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Light Theme (default) ─────────────────────────────── */
+:root,
+[data-theme="light"] {
+  --bg-primary: #f5f6fa;
+  --bg-secondary: #eceef5;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f0f1f8;
+
+  --text-primary: #1a1a2e;
+  --text-secondary: #5a5a7a;
+  --text-tertiary: #8888a8;
+
+  --accent-primary: #6c5ce7;
+  --accent-secondary: #a29bfe;
+  --accent-gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 50%, #74b9ff 100%);
+  --accent-gradient-text: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  --accent-glow: rgba(108, 92, 231, 0.25);
+
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(108, 92, 231, 0.12);
+  --glass-shadow: 0 8px 32px rgba(108, 92, 231, 0.08);
+
+  --border-color: rgba(108, 92, 231, 0.1);
+  --divider: rgba(108, 92, 231, 0.08);
+
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover: 0 12px 40px rgba(108, 92, 231, 0.15);
+
+  --badge-bg: rgba(108, 92, 231, 0.08);
+  --badge-text: #6c5ce7;
+
+  --nav-bg: rgba(245, 246, 250, 0.85);
+
+  --timeline-line: rgba(108, 92, 231, 0.15);
+  --timeline-dot: #6c5ce7;
+
+  --scrollbar-track: #eceef5;
+  --scrollbar-thumb: #c8c8e0;
+}
+
+/* ── Dark Theme ────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg-primary: #080816;
+  --bg-secondary: #0e0e24;
+  --bg-surface: #141432;
+  --bg-surface-hover: #1a1a40;
+
+  --text-primary: #e8e8f0;
+  --text-secondary: #9a9ab8;
+  --text-tertiary: #6a6a88;
+
+  --accent-primary: #a29bfe;
+  --accent-secondary: #6c5ce7;
+  --accent-gradient: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 50%, #74b9ff 100%);
+  --accent-gradient-text: linear-gradient(135deg, #a29bfe, #6c5ce7);
+  --accent-glow: rgba(162, 155, 254, 0.2);
+
+  --glass-bg: rgba(20, 20, 50, 0.6);
+  --glass-border: rgba(162, 155, 254, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+  --border-color: rgba(162, 155, 254, 0.08);
+  --divider: rgba(162, 155, 254, 0.06);
+
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  --card-shadow-hover: 0 12px 40px rgba(162, 155, 254, 0.12);
+
+  --badge-bg: rgba(162, 155, 254, 0.1);
+  --badge-text: #a29bfe;
+
+  --nav-bg: rgba(8, 8, 22, 0.88);
+
+  --timeline-line: rgba(162, 155, 254, 0.12);
+  --timeline-dot: #a29bfe;
+
+  --scrollbar-track: #0e0e24;
+  --scrollbar-thumb: #2a2a50;
+}
+
+/* ── Typography ────────────────────────────────────────── */
+html {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+/* ── Selection ─────────────────────────────────────────── */
+::selection {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* ── Utility: Gradient Text ────────────────────────────── */
+.gradient-text {
+  background: var(--accent-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Utility: Glass Card ───────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* ── Section Base ──────────────────────────────────────── */
+.section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.section__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section__label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 12px;
+}
+
+.section__title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.section__subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+.section__header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section__header .section__subtitle {
+  margin: 0 auto;
+}
+
+/* ── Animations ────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive Helpers ────────────────────────────────── */
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .section__header {
+    margin-bottom: 40px;
+  }
+}
