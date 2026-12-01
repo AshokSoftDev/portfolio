@@ -1,0 +1,52 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   3D TILT CARD WITH GLOSSY CURSOR SHEEN
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  border-radius: 22px;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --sheen-x: 50%;
+  --sheen-y: 50%;
+  --sheen-opacity: 0;
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tilt-card__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--sheen-opacity);
+  background: radial-gradient(
+    420px circle at var(--sheen-x) var(--sheen-y),
+    rgba(255, 255, 255, 0.22),
+    rgba(34, 211, 238, 0.1) 35%,
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+}
+
+[data-theme="light"] .tilt-card__sheen {
+  background: radial-gradient(
+    420px circle at var(--sheen-x) var(--sheen-y),
+    rgba(255, 255, 255, 0.72),
+    rgba(79, 70, 229, 0.08) 40%,
+    transparent 70%
+  );
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .tilt-card {
+    transform: none !important;
+  }
+
+  .tilt-card__sheen {
+    display: none;
+  }
+}

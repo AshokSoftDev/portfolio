@@ -1,3 +1,6 @@
+import { Globe, Mail, Phone } from "lucide-react";
+import { personalInfo } from "../data/portfolioData";
+import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 import "./Footer.css";
 
 export default function Footer() {
@@ -6,47 +9,64 @@ export default function Footer() {
   return (
     <footer className="footer" role="contentinfo">
       <div className="footer__inner">
+        <div className="footer__brand">
+          <span className="footer__name">
+            {personalInfo.name} ({personalInfo.fullName})
+          </span>
+          <span className="footer__role">{personalInfo.title}</span>
+        </div>
+
         <div className="footer__links">
           <a
-            className="footer__link"
-            href="mailto:ashoksubramanian24@gmail.com"
+            className="footer__link glass-panel"
+            href={`mailto:${personalInfo.email}`}
             aria-label="Send email"
           >
-            ✉️ Email
+            <Mail size={15} />
+            <span>Email</span>
           </a>
           <a
-            className="footer__link"
-            href="tel:+919597098800"
+            className="footer__link glass-panel"
+            href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
             aria-label="Call phone"
           >
-            📱 Phone
+            <Phone size={15} />
+            <span>Phone</span>
           </a>
           <a
-            className="footer__link"
-            href="https://github.com/"
+            className="footer__link glass-panel"
+            href={personalInfo.social.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
           >
-            🐙 GitHub
+            <GitHubIcon size={15} />
+            <span>GitHub</span>
           </a>
           <a
-            className="footer__link"
-            href="https://linkedin.com/"
+            className="footer__link glass-panel"
+            href={personalInfo.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
           >
-            💼 LinkedIn
+            <LinkedInIcon size={15} />
+            <span>LinkedIn</span>
+          </a>
+          <a
+            className="footer__link glass-panel"
+            href={personalInfo.social.portfolio}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Live Portfolio"
+          >
+            <Globe size={15} />
+            <span>Portfolio</span>
           </a>
         </div>
 
         <p className="footer__copy">
-          © {year} <span className="footer__copy-accent">Ashok S</span>. All rights reserved.
-        </p>
-
-        <p className="footer__tech">
-          Built with React + TypeScript • Designed with ❤️
+          © {year} <span className="footer__copy-accent">{personalInfo.name}</span>. Built with React, TypeScript, Framer Motion &amp; React Three Fiber.
         </p>
       </div>
     </footer>

@@ -1,11 +1,13 @@
-/* ═══════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════
    FOOTER
-   ═══════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════ */
 
 .footer {
-  padding: 40px 24px;
+  position: relative;
+  z-index: 1;
+  padding: 44px 24px 52px;
   border-top: 1px solid var(--divider);
-  text-align: center;
+  margin-top: 24px;
 }
 
 .footer__inner {
@@ -14,49 +16,58 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
   gap: 20px;
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer__name {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.footer__role {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
 }
 
 .footer__links {
   display: flex;
-  gap: 20px;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 10px;
 }
 
 .footer__link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
+  gap: 7px;
+  padding: 9px 15px;
   border-radius: 12px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--text-secondary);
   text-decoration: none;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  transition: all 0.3s ease;
 }
 
 .footer__link:hover {
-  color: #fff;
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
+  color: var(--accent-cyan);
   transform: translateY(-2px);
 }
 
 .footer__copy {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-tertiary);
 }
 
 .footer__copy-accent {
-  color: var(--accent-primary);
+  color: var(--accent-cyan);
   font-weight: 600;
-}
-
-.footer__tech {
-  font-size: 0.72rem;
-  color: var(--text-tertiary);
 }

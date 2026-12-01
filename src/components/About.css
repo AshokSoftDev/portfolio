@@ -1,91 +1,133 @@
-/* ═══════════════════════════════════════════════════════════
-   ABOUT
-   ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════
+   ABOUT SECTION
+   ═══════════════════════════════════════════════════════════════════════ */
 
 .about__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: stretch;
 }
 
-.about__text-block {
+.about__left {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .about__summary {
-  font-size: 1.05rem;
-  line-height: 1.8;
+  padding: 24px 26px;
+  border-radius: 20px;
+  font-size: 0.98rem;
+  line-height: 1.78;
   color: var(--text-secondary);
 }
 
-.about__highlights {
+.about__pillars {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+  flex: 1;
 }
 
-.about__highlight {
+.about__pillar {
   padding: 20px;
-  border-radius: 16px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.about__highlight:hover {
+.about__pillar:hover {
   transform: translateY(-4px);
-  box-shadow: var(--card-shadow-hover);
-  border-color: var(--accent-primary);
 }
 
-.about__highlight-icon {
-  font-size: 1.6rem;
-  margin-bottom: 10px;
-}
-
-.about__highlight-title {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-primary);
+.about__pillar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 4px;
 }
 
-.about__highlight-desc {
+.about__pillar-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.about__pillar-desc {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-tertiary);
+}
+
+/* ── Architecture Profile Card ────────────────────────────────────────── */
+.about__blueprint {
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.about__blueprint-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--divider);
+  background: var(--bg-code);
+}
+
+.about__blueprint-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.about__blueprint-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.about__blueprint-dots span:nth-child(1) {
+  background: #FB7185;
+}
+
+.about__blueprint-dots span:nth-child(2) {
+  background: #FBBF24;
+}
+
+.about__blueprint-dots span:nth-child(3) {
+  background: #34D399;
+}
+
+.about__blueprint-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 0.78rem;
   color: var(--text-tertiary);
-  line-height: 1.5;
 }
 
-/* Visual Card */
-.about__visual {
-  padding: 40px;
-  border-radius: 24px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px);
-  position: relative;
-  overflow: hidden;
-}
-
-.about__visual::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--accent-gradient);
-}
-
-.about__code-block {
-  font-family: "Courier New", monospace;
-  font-size: 0.85rem;
-  line-height: 2;
+.about__code {
+  padding: 24px;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
   color: var(--text-secondary);
+  background: var(--bg-code);
+  overflow-x: auto;
+  flex: 1;
+}
+
+.about__code-brace {
+  color: var(--text-tertiary);
 }
 
 .about__code-key {
@@ -93,28 +135,18 @@
   font-weight: 600;
 }
 
-.about__code-value {
-  color: var(--text-primary);
+.about__code-str {
+  color: var(--accent-cyan);
 }
 
-.about__code-string {
-  color: #e17055;
-}
-
-.about__code-bracket {
-  color: var(--text-tertiary);
-}
-
-/* ── Responsive ────────────────────────────────────────── */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .about__grid {
     grid-template-columns: 1fr;
-    gap: 32px;
   }
 }
 
-@media (max-width: 480px) {
-  .about__highlights {
+@media (max-width: 560px) {
+  .about__pillars {
     grid-template-columns: 1fr;
   }
 }

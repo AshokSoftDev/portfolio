@@ -1,15 +1,17 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ThemeContext } from "./ThemeContext";
+import { ThemeContext, type Theme } from "./ThemeContext";
 
 const STORAGE_KEY = "portfolio-theme";
 
-type Theme = "light" | "dark";
-
 function getInitialTheme(): Theme {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored === "light" || stored === "dark") return stored;
-  if (window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
-  return "light";
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+    if (window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+  } catch {
+    // Fallback cleanly if storage or matchMedia is unavailable
+  }
+  return "dark";
 }
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
@@ -17,13 +19,21 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#070B14" : "#F4F7FB");
+    }
   }, [theme]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = (e: MediaQueryListEvent) => {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (!stored) {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (!stored) {
+          setTheme(e.matches ? "dark" : "light");
+        }
+      } catch {
         setTheme(e.matches ? "dark" : "light");
       }
     };
@@ -33,8 +43,12 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
 
   const toggleTheme = () => {
     setTheme((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
-      localStorage.setItem(STORAGE_KEY, next);
+      const next: Theme = prev === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Ignore storage write errors in restricted contexts
+      }
       return next;
     });
   };
