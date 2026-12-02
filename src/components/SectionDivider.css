@@ -1,0 +1,41 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   PARALLAX SECTION DIVIDER
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.section-divider {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.section-divider__line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--divider) 20%,
+    var(--accent-cyan) 50%,
+    var(--divider) 80%,
+    transparent 100%
+  );
+  opacity: 0.7;
+  will-change: transform;
+}
+
+.section-divider__node {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 14px var(--accent-cyan);
+  will-change: transform;
+}

@@ -1,58 +1,148 @@
-import { summary } from "../data/resume";
+import { motion } from "framer-motion";
+import { AudioWaveform, Bot, Layers, ShieldCheck, Terminal } from "lucide-react";
+import { aboutPillars, developerBlueprint, personalInfo } from "../data/portfolioData";
+import {
+  fadeUpVariant,
+  staggerContainerVariant,
+  staggerItemVariant,
+  VIEWPORT_ONCE,
+} from "../utils/motion";
 import "./About.css";
 
-const aboutHighlights = [
-  { icon: "🚀", title: "Full Stack Development", desc: "End-to-end web apps with React, Angular, Node.js" },
-  { icon: "🤖", title: "AI Integration", desc: "LangChain, LLMs, STT/TTS into enterprise apps" },
-  { icon: "📞", title: "Cloud Telephony", desc: "Voice, SMS, conferencing, call routing systems" },
-  { icon: "☁️", title: "Cloud Deployment", desc: "AWS EC2, S3, Nginx, SSL, CI/CD pipelines" },
-];
+const PILLAR_ICONS = {
+  "multi-tenant": Layers,
+  "voice-ai": Bot,
+  telephony: AudioWaveform,
+  "cloud-security": ShieldCheck,
+} as const;
 
 export default function About() {
   return (
     <section id="about" className="section">
       <div className="section__container">
-        <div className="section__header">
-          <span className="section__label">About Me</span>
-          <h2 className="section__title">Turning Ideas Into Scalable Solutions</h2>
+        <motion.div
+          className="section__header"
+          variants={fadeUpVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+        >
+          <span className="section__eyebrow">About</span>
+          <h2 className="section__title">Architecting Reliable Multi-Tenant &amp; Voice AI Systems</h2>
           <p className="section__subtitle">
-            A passionate developer who bridges the gap between AI innovation and enterprise reliability.
+            Bridging low-latency telephony, conversational AI pipelines, and production AWS infrastructure.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="about__grid animate-on-scroll">
-          {/* Left — Text */}
-          <div className="about__text-block">
-            <p className="about__summary">{summary}</p>
-            <div className="about__highlights">
-              {aboutHighlights.map((h) => (
-                <div className="about__highlight" key={h.title}>
-                  <div className="about__highlight-icon">{h.icon}</div>
-                  <div className="about__highlight-title">{h.title}</div>
-                  <div className="about__highlight-desc">{h.desc}</div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="about__grid">
+          <motion.div
+            className="about__left"
+            variants={staggerContainerVariant}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+          >
+            <motion.p className="about__summary glass-panel" variants={staggerItemVariant}>
+              {personalInfo.summary}
+            </motion.p>
 
-          {/* Right — Code Visual */}
-          <div className="about__visual">
-            <div className="about__code-block">
-              <div><span className="about__code-bracket">{"{"}</span></div>
-              <div>&nbsp;&nbsp;<span className="about__code-key">"name"</span>: <span className="about__code-string">"Ashok S"</span>,</div>
-              <div>&nbsp;&nbsp;<span className="about__code-key">"role"</span>: <span className="about__code-string">"Full Stack AI Developer"</span>,</div>
-              <div>&nbsp;&nbsp;<span className="about__code-key">"experience"</span>: <span className="about__code-string">"3.5+ years"</span>,</div>
-              <div>&nbsp;&nbsp;<span className="about__code-key">"location"</span>: <span className="about__code-string">"Chennai, India"</span>,</div>
-              <div>&nbsp;&nbsp;<span className="about__code-key">"specialization"</span>: <span className="about__code-bracket">[</span></div>
-              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="about__code-string">"Enterprise Web Apps"</span>,</div>
-              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="about__code-string">"Agentic AI Solutions"</span>,</div>
-              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="about__code-string">"Cloud Telephony"</span>,</div>
-              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="about__code-string">"Real-Time Systems"</span></div>
-              <div>&nbsp;&nbsp;<span className="about__code-bracket">]</span>,</div>
-              <div>&nbsp;&nbsp;<span className="about__code-key">"passion"</span>: <span className="about__code-string">"Building impactful software"</span></div>
-              <div><span className="about__code-bracket">{"}"}</span></div>
+            <div className="about__pillars">
+              {aboutPillars.map((pillar) => {
+                const Icon = PILLAR_ICONS[pillar.id];
+                return (
+                  <motion.div
+                    className="about__pillar glass-panel"
+                    key={pillar.id}
+                    variants={staggerItemVariant}
+                  >
+                    <div className="about__pillar-icon">
+                      <Icon size={20} />
+                    </div>
+                    <h3 className="about__pillar-title">{pillar.title}</h3>
+                    <p className="about__pillar-desc">{pillar.description}</p>
+                  </motion.div>
+                );
+              })}
             </div>
-          </div>
+          </motion.div>
+
+          <motion.div
+            className="about__blueprint glass-panel"
+            variants={fadeUpVariant}
+            custom={0.12}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+          >
+            <div className="about__blueprint-bar">
+              <div className="about__blueprint-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <div className="about__blueprint-title font-mono">
+                <Terminal size={14} />
+                <span>architecture.profile.json</span>
+              </div>
+            </div>
+
+            <pre className="about__code font-mono">
+              <code>
+                <span className="about__code-brace">{"{"}</span>
+                {"\n"}
+                {"  "}
+                <span className="about__code-key">&quot;developer&quot;</span>:{" "}
+                <span className="about__code-str">&quot;{developerBlueprint.developer}&quot;</span>,
+                {"\n"}
+                {"  "}
+                <span className="about__code-key">&quot;role&quot;</span>:{" "}
+                <span className="about__code-str">&quot;{developerBlueprint.role}&quot;</span>,
+                {"\n"}
+                {"  "}
+                <span className="about__code-key">&quot;experience&quot;</span>:{" "}
+                <span className="about__code-str">&quot;{developerBlueprint.experience}&quot;</span>,
+                {"\n"}
+                {"  "}
+                <span className="about__code-key">&quot;location&quot;</span>:{" "}
+                <span className="about__code-str">&quot;{developerBlueprint.location}&quot;</span>,
+                {"\n"}
+                {"  "}
+                <span className="about__code-key">&quot;coreStack&quot;</span>: [
+                {developerBlueprint.coreStack.map((item, idx) => (
+                  <span key={item}>
+                    {"\n    "}
+                    <span className="about__code-str">&quot;{item}&quot;</span>
+                    {idx < developerBlueprint.coreStack.length - 1 ? "," : ""}
+                  </span>
+                ))}
+                {"\n  "}],
+                {"\n"}
+                {"  "}
+                <span className="about__code-key">&quot;voiceAndTelephony&quot;</span>: [
+                {developerBlueprint.voiceAndTelephony.map((item, idx) => (
+                  <span key={item}>
+                    {"\n    "}
+                    <span className="about__code-str">&quot;{item}&quot;</span>
+                    {idx < developerBlueprint.voiceAndTelephony.length - 1 ? "," : ""}
+                  </span>
+                ))}
+                {"\n  "}],
+                {"\n"}
+                {"  "}
+                <span className="about__code-key">&quot;architecture&quot;</span>: [
+                {developerBlueprint.architecture.map((item, idx) => (
+                  <span key={item}>
+                    {"\n    "}
+                    <span className="about__code-str">&quot;{item}&quot;</span>
+                    {idx < developerBlueprint.architecture.length - 1 ? "," : ""}
+                  </span>
+                ))}
+                {"\n  "}]
+                {"\n"}
+                <span className="about__code-brace">{"}"}</span>
+              </code>
+            </pre>
+          </motion.div>
         </div>
       </div>
     </section>

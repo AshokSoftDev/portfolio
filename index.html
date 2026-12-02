@@ -5,36 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SEO Meta Tags -->
-    <title>Ashok S — Full Stack AI Developer | Portfolio</title>
-    <meta name="description" content="Portfolio of Ashok S — Results-driven Full Stack Developer with 3.5+ years of experience in Angular, React, Node.js, AI integration, and cloud telephony. Based in Chennai, India." />
-    <meta name="keywords" content="Ashok S, Full Stack Developer, AI Developer, React, Node.js, Angular, LangChain, Cloud Telephony, Portfolio, Chennai" />
-    <meta name="author" content="Ashok S" />
+    <title>Ashok S (Ashok Subramanian) — Full Stack &amp; AI Voice Systems Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Ashok S (Ashok Subramanian) — Full Stack & AI Voice Systems Developer with 3.5+ years of production experience architecting multi-tenant web platforms, WebRTC/SIP/PSTN cloud telephony, conversational AI voice pipelines, and HIPAA-compliant AWS infrastructure."
+    />
+    <meta
+      name="keywords"
+      content="Ashok S, Ashok Subramanian, Full Stack Developer, AI Voice Systems Developer, Multi-Tenant Architecture, Node.js, TypeScript, Angular, React, Next.js, WebRTC, SIP, Telnyx, Twilio, Deepgram, LangChain, LangGraph, AWS, Chennai"
+    />
+    <meta name="author" content="Ashok S (Ashok Subramanian)" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://ashoks.dev/" />
+    <link rel="canonical" href="https://ashok-portfolio-sand.vercel.app/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ashok S — Full Stack AI Developer" />
-    <meta property="og:description" content="Results-driven Full Stack Developer with 3.5+ years of experience building scalable enterprise web applications with AI integration." />
-    <meta property="og:url" content="https://ashoks.dev/" />
+    <meta property="og:title" content="Ashok S (Ashok Subramanian) — Full Stack &amp; AI Voice Systems Developer" />
+    <meta
+      property="og:description"
+      content="Architecting multi-tenant platforms, cloud telephony (WebRTC, SIP, PSTN), and real-time conversational AI voice pipelines on HIPAA-compliant AWS infrastructure."
+    />
+    <meta property="og:url" content="https://ashok-portfolio-sand.vercel.app/" />
     <meta property="og:site_name" content="Ashok S Portfolio" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ashok S — Full Stack AI Developer" />
-    <meta name="twitter:description" content="Full Stack Developer specializing in React, Node.js, AI integration, and cloud telephony solutions." />
+    <meta name="twitter:title" content="Ashok S — Full Stack &amp; AI Voice Systems Developer" />
+    <meta
+      name="twitter:description"
+      content="3.5+ years building multi-tenant Node.js/TypeScript platforms, Angular/React frontends, WebRTC/SIP telephony, and AI voice pipelines."
+    />
 
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#6c5ce7" />
+    <!-- Theme Color (updated dynamically on toggle) -->
+    <meta name="theme-color" content="#070B14" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent Theme Flash Before First Paint -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = stored === "light" || stored === "dark" ? stored : prefersDark ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#070B14" : "#F4F7FB");
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -42,8 +71,9 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ashok S",
-        "jobTitle": "Full Stack AI Developer",
-        "url": "https://ashoks.dev/",
+        "alternateName": "Ashok Subramanian",
+        "jobTitle": "Full Stack & AI Voice Systems Developer",
+        "url": "https://ashok-portfolio-sand.vercel.app/",
         "email": "ashoksubramanian24@gmail.com",
         "telephone": "+919597098800",
         "address": {
@@ -52,7 +82,25 @@
           "addressRegion": "Tamil Nadu",
           "addressCountry": "IN"
         },
-        "knowsAbout": ["React", "Angular", "Node.js", "TypeScript", "LangChain", "AI", "Cloud Telephony", "Full Stack Development"]
+        "sameAs": [
+          "https://www.linkedin.com/in/ashok-ai-fullstack-developer",
+          "https://github.com/AshokSoftDev"
+        ],
+        "knowsAbout": [
+          "Multi-Tenant Architecture",
+          "Node.js",
+          "TypeScript",
+          "Angular",
+          "React",
+          "Next.js",
+          "WebRTC",
+          "SIP",
+          "Cloud Telephony",
+          "AI Voice Pipelines",
+          "LangChain",
+          "LangGraph",
+          "AWS"
+        ]
       }
     </script>
   </head>
