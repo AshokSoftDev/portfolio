@@ -1,6 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   SKILLS BENTO GRID
+   SKILLS BENTO GRID + APPLE-STYLE SCROLL ZOOM
    ═══════════════════════════════════════════════════════════════════════ */
+
+.skills-section {
+  overflow-x: clip;
+}
 
 .skills__bento {
   display: grid;
@@ -8,7 +12,29 @@
   gap: 22px;
 }
 
+.skills__slot {
+  display: flex;
+  perspective: 1100px;
+}
+
+.skills__slot--third {
+  grid-column: span 2;
+}
+
+.skills__slot--half {
+  grid-column: span 3;
+}
+
+.skills__motion-frame {
+  width: 100%;
+  display: flex;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
 .skills__card {
+  width: 100%;
   padding: 26px;
   border-radius: 22px;
   position: relative;
@@ -18,16 +44,24 @@
   gap: 20px;
 }
 
-.skills__card--third {
-  grid-column: span 2;
-}
-
-.skills__card--half {
-  grid-column: span 3;
+.skills__card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-gradient);
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
 }
 
 .skills__card:hover {
   transform: translateY(-4px);
+}
+
+.skills__card:hover::before {
+  opacity: 1;
 }
 
 .skills__card-head {
@@ -101,12 +135,12 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .skills__card--third,
-  .skills__card--half {
+  .skills__slot--third,
+  .skills__slot--half {
     grid-column: span 1;
   }
 
-  .skills__card--half:last-child {
+  .skills__slot--half:last-child {
     grid-column: 1 / -1;
   }
 }
@@ -116,11 +150,19 @@
     grid-template-columns: 1fr;
   }
 
-  .skills__card--half:last-child {
+  .skills__slot--half:last-child {
     grid-column: span 1;
   }
 
   .skills__card {
     padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills__motion-frame {
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto;
   }
 }
