@@ -1,11 +1,15 @@
-import { useMemo, useRef } from "react";
+"use no memo";
+
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Sparkles } from "@react-three/drei";
+import { Float } from "@react-three/drei";
 import * as THREE from "three";
 import type { Theme } from "../context/ThemeContext";
 
 interface HeroScene3DProps {
   theme: Theme;
+  antialias?: boolean;
+  onContextError?: () => void;
 }
 
 interface Palette {
@@ -50,6 +54,20 @@ function seededUnit(index: number, salt: number): number {
   return n - Math.floor(n);
 }
 
+function createSphericalCloud(count: number, minRadius: number, spread: number, saltOffset: number) {
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const theta = seededUnit(i, 1 + saltOffset) * Math.PI * 2;
+    const phi = Math.acos(2 * seededUnit(i, 2 + saltOffset) - 1);
+    const radius = minRadius + seededUnit(i, 3 + saltOffset) * spread;
+
+    positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+    positions[i * 3 + 2] = radius * Math.cos(phi);
+  }
+  return positions;
+}
+
 function NeuralVoiceMesh({ palette, isDark }: { palette: Palette; isDark: boolean }) {
   const rootRef = useRef<THREE.Group>(null);
   const coreRef = useRef<THREE.Mesh>(null);
@@ -57,21 +75,10 @@ function NeuralVoiceMesh({ palette, isDark }: { palette: Palette; isDark: boolea
   const ringARef = useRef<THREE.Mesh>(null);
   const ringBRef = useRef<THREE.Mesh>(null);
   const cloudRef = useRef<THREE.Points>(null);
+  const accentCloudRef = useRef<THREE.Points>(null);
 
-  const particlePositions = useMemo(() => {
-    const count = 180;
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const theta = seededUnit(i, 1) * Math.PI * 2;
-      const phi = Math.acos(2 * seededUnit(i, 2) - 1);
-      const radius = 2.0 + seededUnit(i, 3) * 1.35;
-
-      positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = radius * Math.cos(phi);
-    }
-    return positions;
-  }, []);
+  const particlePositions = useMemo(() => createSphericalCloud(180, 2.0, 1.35, 0), []);
+  const accentPositions = useMemo(() => createSphericalCloud(48, 2.1, 1.75, 10), []);
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
@@ -103,6 +110,11 @@ function NeuralVoiceMesh({ palette, isDark }: { palette: Palette; isDark: boolea
 
     if (cloudRef.current) {
       cloudRef.current.rotation.y += delta * 0.08;
+    }
+
+    if (accentCloudRef.current) {
+      accentCloudRef.current.rotation.y -= delta * 0.05;
+      accentCloudRef.current.rotation.x = Math.sin(t * 0.3) * 0.08;
     }
   });
 
@@ -167,32 +179,79 @@ function NeuralVoiceMesh({ palette, isDark }: { palette: Palette; isDark: boolea
           size={0.045}
           sizeAttenuation
           transparent
+          depthWrite={false}
           opacity={isDark ? 0.85 : 0.75}
         />
       </points>
 
-      <Sparkles
-        count={48}
-        scale={5.2}
-        size={2.2}
-        speed={0.35}
-        opacity={isDark ? 0.65 : 0.5}
-        color={palette.sparkleColor}
-      />
+      {/* Secondary accent particles (driver-safe standard PointsMaterial) */}
+      <points ref={accentCloudRef}>
+        <bufferGeometry>
+          <bufferAttribute
+            attach="attributes-position"
+            args={[accentPositions, 3]}
+          />
+        </bufferGeometry>
+        <pointsMaterial
+          color={palette.sparkleColor}
+          size={0.075}
+          sizeAttenuation
+          transparent
+          depthWrite={false}
+          opacity={isDark ? 0.6 : 0.48}
+        />
+      </points>
     </group>
   );
 }
 
-export default function HeroScene3D({ theme }: HeroScene3DProps) {
+export default function HeroScene3D({
+  theme,
+  antialias = true,
+  onContextError,
+}: HeroScene3DProps) {
   const palette = THEME_PALETTES[theme];
   const isDark = theme === "dark";
+  const canvasElRef = useRef<HTMLCanvasElement | null>(null);
+  const cleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      cleanupRef.current?.();
+      cleanupRef.current = null;
+    };
+  }, []);
 
   return (
     <Canvas
       camera={{ position: [0, 0, 5.6], fov: 44 }}
-      dpr={[1, 1.75]}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      dpr={[1, 1.5]}
+      gl={{ antialias, alpha: true, powerPreference: "default" }}
       style={{ width: "100%", height: "100%" }}
+      onCreated={({ gl }) => {
+        const domEl = gl.domElement;
+        if (canvasElRef.current === domEl) return;
+
+        cleanupRef.current?.();
+        canvasElRef.current = domEl;
+
+        const handleContextLost = (event: Event) => {
+          event.preventDefault();
+          onContextError?.();
+        };
+
+        const handleContextCreationError = () => {
+          onContextError?.();
+        };
+
+        domEl.addEventListener("webglcontextlost", handleContextLost);
+        domEl.addEventListener("webglcontextcreationerror", handleContextCreationError);
+
+        cleanupRef.current = () => {
+          domEl.removeEventListener("webglcontextlost", handleContextLost);
+          domEl.removeEventListener("webglcontextcreationerror", handleContextCreationError);
+        };
+      }}
     >
       <ambientLight intensity={isDark ? 0.65 : 1.15} />
       <directionalLight position={[4, 4, 5]} intensity={isDark ? 1.8 : 1.6} color={palette.keyLight} />
