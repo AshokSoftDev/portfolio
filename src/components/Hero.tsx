@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "../context/useTheme";
 import { heroStats, personalInfo } from "../data/portfolioData";
+import { detectWebGL2Support } from "../utils/webgl";
 import SceneErrorBoundary from "./SceneErrorBoundary";
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 import "./Hero.css";
@@ -39,6 +40,7 @@ export default function Hero() {
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     typeof window !== "undefined" ? window.matchMedia("(max-width: 767px)").matches : false
   );
+  const [webglSupport, setWebglSupport] = useState(() => detectWebGL2Support());
 
   // Detect mobile screen width to render lightweight 60fps fallback instead of heavy WebGL
   useEffect(() => {
@@ -82,7 +84,8 @@ export default function Hero() {
   const sceneParallaxY = useTransform(scrollYProgress, [0, 1], [0, 90]);
   const contentParallaxY = useTransform(scrollYProgress, [0, 1], [0, 42]);
 
-  const shouldRender3D = !isMobileViewport && !prefersReducedMotion;
+  const shouldRender3D =
+    !isMobileViewport && !prefersReducedMotion && webglSupport.supported;
 
   return (
     <section id="hero" ref={heroRef} className="hero">
@@ -222,7 +225,13 @@ export default function Hero() {
               {shouldRender3D ? (
                 <SceneErrorBoundary fallback={<HeroFallbackOrb />}>
                   <Suspense fallback={<HeroFallbackOrb />}>
-                    <HeroScene3D theme={theme} />
+                    <HeroScene3D
+                      theme={theme}
+                      antialias={webglSupport.antialias}
+                      onContextError={() =>
+                        setWebglSupport({ supported: false, antialias: false })
+                      }
+                    />
                   </Suspense>
                 </SceneErrorBoundary>
               ) : (

@@ -95,7 +95,8 @@ portfolio/
 │   ├── data/
 │   │   └── portfolioData.ts
 │   ├── utils/
-│   │   └── motion.ts
+│   │   ├── motion.ts
+│   │   └── webgl.ts
 │   ├── App.css / App.tsx
 │   ├── index.css
 │   └── main.tsx
