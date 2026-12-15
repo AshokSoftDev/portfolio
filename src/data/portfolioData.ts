@@ -7,26 +7,13 @@ export interface SocialLinks {
 export interface PersonalInfo {
   name: string;
   fullName: string;
-  initials: string;
   title: string;
   location: string;
   phone: string;
   email: string;
   experienceYears: string;
-  taglines: string[];
   summary: string;
   social: SocialLinks;
-}
-
-export interface StatMetric {
-  value: string;
-  label: string;
-}
-
-export interface AboutPillar {
-  id: "multi-tenant" | "voice-ai" | "telephony" | "cloud-security";
-  title: string;
-  description: string;
 }
 
 export interface ExperienceItem {
@@ -44,7 +31,8 @@ export interface ProjectItem {
   subtitle: string;
   domainLabel?: string;
   domainUrl?: string;
-  impact: string;
+  problem: string;
+  challenge: string;
   description: string;
   architectureTags: string[];
   techStack: string[];
@@ -52,7 +40,6 @@ export interface ProjectItem {
 }
 
 export interface SkillCategory {
-  id: "frontend" | "backend" | "databases" | "ai-telephony" | "cloud-security";
   category: string;
   description: string;
   skills: string[];
@@ -67,20 +54,13 @@ export interface EducationItem {
 export const personalInfo: PersonalInfo = {
   name: "Ashok S",
   fullName: "Ashok Subramanian",
-  initials: "AS",
   title: "Full Stack & AI Voice Systems Developer",
   location: "Chennai, Tamil Nadu, India",
   phone: "+91 9597098800",
   email: "ashoksubramanian24@gmail.com",
-  experienceYears: "3.5+ Years",
-  taglines: [
-    "Multi-Tenant Enterprise Platforms",
-    "Real-Time Conversational AI Voice Pipelines",
-    "Cloud Telephony (WebRTC, SIP, PSTN)",
-    "HIPAA-Compliant AWS Infrastructure",
-  ],
+  experienceYears: "4 years",
   summary:
-    "Full Stack Developer with 3.5+ years of production experience architecting multi-tenant web platforms, cloud telephony systems (WebRTC, SIP, PSTN), and real-time conversational AI voice pipelines. Focused on scalable Node.js/TypeScript backends, modern Angular/React frontends, and HIPAA-compliant AWS cloud infrastructure.",
+    "Based in Chennai, I build software for healthcare teams, from Angular and React interfaces to Node.js services and production infrastructure on AWS.",
   social: {
     portfolio: "https://ashok-portfolio-sand.vercel.app/",
     linkedin: "https://www.linkedin.com/in/ashok-ai-fullstack-developer",
@@ -88,49 +68,28 @@ export const personalInfo: PersonalInfo = {
   },
 };
 
-export const heroStats: StatMetric[] = [
-  { value: "3.5+", label: "Years Production" },
-  { value: "Multi-Tenant", label: "Isolated DB Platforms" },
-  { value: "Real-Time", label: "AI Voice & WebRTC" },
-  { value: "HIPAA", label: "AWS Hardened Cloud" },
-];
-
-export const aboutPillars: AboutPillar[] = [
+export const voiceStages = [
   {
-    id: "multi-tenant",
-    title: "Multi-Tenant Architecture",
-    description:
-      "Isolated database-per-tenant backends, dynamic tenant routing, and role-based access control built to scale reliably.",
+    title: "Capture",
+    tool: "MediaRecorder",
+    detail: "The browser records short WebM/Opus chunks. Adaptive silence detection helps distinguish speech from pauses.",
   },
   {
-    id: "voice-ai",
-    title: "Conversational AI Voice",
-    description:
-      "Low-latency STT/TTS streaming pipelines with Deepgram, AssemblyAI, ElevenLabs, LangChain, LangGraph, and RAG.",
+    title: "Stream",
+    tool: "WebSockets",
+    detail: "A persistent connection carries audio chunks while the session is still in progress. Processing can begin before the recording ends.",
   },
   {
-    id: "telephony",
-    title: "Cloud Telephony & Media",
-    description:
-      "Production WebRTC, SIP, and PSTN calling across Telnyx and Twilio, plus browser WebM/Opus audio chunking.",
+    title: "Transcribe",
+    tool: "FFmpeg · Deepgram · AssemblyAI",
+    detail: "FFmpeg normalizes the audio for speech recognition. Speech-to-text services turn the spoken words into a transcript.",
   },
   {
-    id: "cloud-security",
-    title: "HIPAA & AWS Cloud Security",
-    description:
-      "EC2, RDS, S3, ALB, Auto Scaling, Route 53, Cloudflare, JWT hardening, VAPT headers, and strict rate limiting.",
+    title: "Structure",
+    tool: "LLM · EHR",
+    detail: "The transcript and appointment context give the language model the material to organize a clinical note into SOAP sections.",
   },
 ];
-
-export const developerBlueprint = {
-  developer: "Ashok S (Ashok Subramanian)",
-  role: "Full Stack & AI Voice Systems Developer",
-  experience: "3.5+ years production",
-  location: "Chennai, Tamil Nadu, India",
-  coreStack: ["Node.js", "TypeScript", "Angular v22", "React", "Next.js"],
-  voiceAndTelephony: ["WebRTC", "SIP / PSTN", "Telnyx & Twilio", "Deepgram / ElevenLabs"],
-  architecture: ["DB-per-Tenant", "Redis Pub/Sub & BullMQ", "HIPAA & VAPT Hardened AWS"],
-};
 
 export const experiences: ExperienceItem[] = [
   {
@@ -160,16 +119,10 @@ export const featuredProjects: ProjectItem[] = [
     subtitle: "Multi-Tenant AI Front-Office Automation & Cloud Telephony Platform",
     domainLabel: "primetalk.ai",
     domainUrl: "https://primetalk.ai",
-    impact: "Unified enterprise communication suite with isolated DB-per-tenant security & autonomous AI receptionists.",
-    description:
-      "Enterprise-grade multi-tenant communication platform uniting AI voice receptionists, WebRTC/SIP calling, LLM-powered fax and document workflows, secure messaging, video meetings, and Prime Call Center (PCC).",
-    architectureTags: [
-      "DB-per-Tenant Isolation",
-      "AI Voice Receptionist",
-      "WebRTC / SIP Calling",
-      "LLM Fax & Doc Pipeline",
-      "Prime Call Center (PCC)",
-    ],
+    problem: "Front-office teams need to handle calls, messages and incoming documents while keeping each organization’s data separate.",
+    challenge: "Real-time calls and chat need immediate attention. Document classification can run in a queue, but every operation still needs the right tenant context.",
+    description: "I built a platform that combines AI receptionists, secure chat, video meetings and Prime Call Center with automated fax and document processing.",
+    architectureTags: ["Inbound fax", "Async queue", "LLM classification", "Extraction"],
     techStack: [
       "Angular",
       "Node.js",
@@ -191,15 +144,10 @@ export const featuredProjects: ProjectItem[] = [
     id: "primevoice",
     title: "PrimeVoice",
     subtitle: "Cloud Telephony & Multi-Provider Number Management Platform",
-    impact: "Centralized multi-carrier SIP/PSTN provisioning, extension control, and Hosted SMS porting orchestration.",
-    description:
-      "Carrier-agnostic cloud telephony control plane orchestrating extension-based users, multi-provider phone number inventory across Twilio and Telnyx, and end-to-end Hosted SMS number porting workflows.",
-    architectureTags: [
-      "Multi-Provider Telephony",
-      "Extension Provisioning",
-      "Hosted SMS Porting",
-      "Real-Time Call Events",
-    ],
+    problem: "Managing phone numbers across Twilio and Telnyx requires tracking extensions, routing and carrier checks through each change.",
+    challenge: "Porting a number involves asynchronous carrier verification. The workflow needs to reflect each status change while keeping the number’s history intact.",
+    description: "I brought number inventory, extension provisioning, SIP routing and Hosted SMS porting into a single cloud telephony platform.",
+    architectureTags: ["Port request", "Carrier verification", "Status webhook"],
     techStack: [
       "React",
       "Node.js",
@@ -220,15 +168,10 @@ export const featuredProjects: ProjectItem[] = [
     id: "scribe4me",
     title: "Scribe4me & VoiceEHR",
     subtitle: "Real-Time Healthcare Medical Scribe & Clinical Transcription Suite",
-    impact: "Zero-drop browser audio capture with silence-aware chunking & automated AI clinical documentation.",
-    description:
-      "Real-time clinical documentation applications capturing appointment audio directly from the browser using MediaRecorder WebM/Opus chunking, client-side silence detection, and automated AI medical transcription.",
-    architectureTags: [
-      "MediaRecorder WebM/Opus",
-      "Chunked Audio Streaming",
-      "Silence Detection",
-      "EHR Appointment Sync",
-    ],
+    problem: "Clinical teams need to turn a live conversation into a structured note tied to the right appointment.",
+    challenge: "A browser recording can contain long pauses and arrive in small pieces. The capture and transcription stages need to preserve speech across chunk boundaries.",
+    description: "I connected browser recording and silence detection to streaming transcription and appointment context across these two clinical applications.",
+    architectureTags: ["Browser audio", "FFmpeg", "Transcription", "SOAP notes"],
     techStack: [
       "React",
       "TypeScript",
@@ -249,9 +192,8 @@ export const featuredProjects: ProjectItem[] = [
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: "frontend",
     category: "Frontend",
-    description: "Modern reactive UI architectures, design systems & GPU-smooth motion",
+    description: "Reactive interfaces, design systems and motion",
     skills: [
       "Angular (v22)",
       "React (Vite + TypeScript)",
@@ -265,23 +207,17 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    id: "backend",
-    category: "Backend & Real-Time",
-    description: "High-concurrency APIs, bidirectional event streams & process orchestration",
-    skills: [
-      "Node.js (v22/v24)",
-      "Express.js",
-      "TypeScript",
-      "Python",
-      "Socket.IO",
-      "WebSockets",
-      "PM2",
-      "Nginx",
-    ],
+    category: "Backend",
+    description: "APIs, tenant routing and application services",
+    skills: ["Node.js (v22/v24)", "Express.js", "JWT", "BullMQ"],
   },
   {
-    id: "databases",
-    category: "Databases & Queues",
+    category: "Programming languages",
+    description: "Web applications and backend services",
+    skills: ["TypeScript", "Python"],
+  },
+  {
+    category: "Databases & queues",
     description: "Relational isolation, vector search, caching & distributed job queues",
     skills: [
       "MySQL (Sequelize)",
@@ -291,38 +227,31 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    id: "ai-telephony",
-    category: "AI, Audio & Telephony",
-    description: "End-to-end voice agents, SIP/WebRTC routing, STT/TTS & LLM workflows",
-    skills: [
-      "Telnyx",
-      "Twilio",
-      "SIP",
-      "WebRTC",
-      "PSTN",
-      "Deepgram",
-      "AssemblyAI",
-      "ElevenLabs",
-      "LangChain",
-      "LangGraph",
-      "Ollama",
-      "RAG",
-      "Node.js MCP Servers",
-      "FFmpeg",
-    ],
+    category: "Real-time communication",
+    description: "Live events, calls and carrier integrations",
+    skills: ["WebSockets", "Socket.IO", "Telnyx", "Twilio", "SIP", "WebRTC", "PSTN"],
   },
   {
-    id: "cloud-security",
-    category: "Cloud & Security",
+    category: "AI integration",
+    description: "Speech recognition, synthesis and language model workflows",
+    skills: ["Deepgram", "AssemblyAI", "ElevenLabs", "LangChain", "LangGraph", "Ollama", "RAG", "Node.js MCP Servers"],
+  },
+  {
+    category: "Cloud & infrastructure",
     description: "Auto-scaled AWS production topology & healthcare-grade security hardening",
     skills: [
       "AWS (EC2, RDS, S3, ALB, Auto Scaling, Route 53)",
       "Cloudflare",
       "Ubuntu",
       "HIPAA Encryption",
-      "JWT",
+      "Nginx",
       "VAPT Security",
     ],
+  },
+  {
+    category: "Developer tools",
+    description: "Build tooling, process management and audio processing",
+    skills: ["Vite", "PM2", "FFmpeg", "MediaRecorder"],
   },
 ];
 

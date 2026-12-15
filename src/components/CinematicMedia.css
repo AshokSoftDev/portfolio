@@ -1,0 +1,110 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  --shade: 5 5 5;
+  --veil: linear-gradient(90deg, rgb(var(--shade) / .88), rgb(var(--shade) / .78) 48%, transparent 72%);
+  background: var(--bg);
+}
+[data-theme="light"] .scene { --shade: 245 245 247 }
+.scene[data-overlay="opening"] {
+  --veil: linear-gradient(90deg, rgb(var(--shade) / .6), rgb(var(--shade) / .32) 37%, transparent 62%);
+}
+.scene[data-overlay="interlude"] { --veil: linear-gradient(90deg, rgb(var(--shade) / .76), transparent) }
+.scene[data-overlay="editorial"] {
+  --veil: linear-gradient(90deg, rgb(var(--shade) / .94), rgb(var(--shade) / .82) 48%, transparent 75%);
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+  mask-image: linear-gradient(transparent, black min(12vh, 15%), black calc(100% - min(14vh, 16%)), transparent);
+}
+.scene[data-overlay="opening"] .backdrop { mask-image: linear-gradient(black 83%, transparent) }
+.media, .media > img, .media > video, .media::after, .fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus);
+}
+.media { overflow: hidden }
+.media::after { content: ""; background: var(--veil) }
+.media > video { opacity: 0; transition: opacity .72s cubic-bezier(.35, 0, .25, 1) }
+.media > video.ready { opacity: 1 }
+.scene[data-active="false"] .fallback * { animation-play-state: paused !important }
+.fallback { background: radial-gradient(ellipse at 76% 45%, #7950f23d, transparent 48%) }
+[data-theme="light"] .media > :is(video,img) { filter: grayscale(.35) brightness(1.18) }
+[data-theme="light"] .media::after { background: linear-gradient(90deg, var(--bg) 8%, #f5f5f7ed 39%, #f5f5f744 76%), linear-gradient(#f5f5f7aa, transparent 25%, transparent 75%, #f5f5f7aa) }
+
+@media (min-width: 761px) and (orientation: landscape) {
+  .scene[data-overlay="opening"] .media {
+    top: var(--nav);
+    height: calc(100% - var(--nav));
+  }
+}
+@media (min-width: 761px) and (orientation: portrait) {
+  .scene[data-overlay="opening"] .media {
+    top: var(--nav);
+    height: 50svh;
+    mask-image: linear-gradient(black 55%, transparent);
+  }
+  .scene[data-overlay="opening"] .media::after { background: none }
+  .hero-layout.wrap { padding-top: calc(var(--nav) + 35svh) }
+  .hero-layout .intro { padding: 1.3rem 0 2rem }
+  .hero-layout .intro h1 { font-size: clamp(4rem, 8.4vw, 6rem) }
+  .hero-layout .intro p { max-width: 46ch; margin-block: 1.25rem }
+}
+@media (min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  /* Share a background layer so adjacent shots overlap beneath all copy. */
+  main { isolation: isolate }
+  .scene { isolation: auto; background: transparent; --blend: clamp(76px, 14svh, 155px) }
+  .scene[data-overlay="opening"] .backdrop {
+    mask-image: linear-gradient(black calc(100% - var(--blend) / 2), transparent);
+  }
+  .scene:not([data-overlay="opening"], [data-scene="contact"]) .backdrop {
+    top: calc(-1 * var(--blend));
+    mask-image: linear-gradient(transparent, black var(--blend), black calc(100% - var(--blend) / 2), transparent);
+  }
+  .scene:not([data-overlay="opening"]) .media { position: sticky; top: 0; bottom: auto; height: min(100svh, 100%) }
+  @supports (animation-timeline: view()) {
+    .scene { view-timeline: --chapter }
+    .media > :is(img, video) {
+      animation: drift linear both;
+      animation-timeline: --chapter;
+    }
+    @keyframes drift {
+      from { transform: scale(1.04) translateY(-.75%) }
+      to { transform: scale(1.02) translateY(.65%) }
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .scene:not([data-overlay="opening"]) .media::after {
+    background: linear-gradient(90deg, rgb(var(--shade) / .95), rgb(var(--shade) / .8) 54%, rgb(var(--shade) / .22));
+  }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 6/5) and (orientation: landscape) {
+  .scene[data-overlay="opening"] .media::after {
+    background: linear-gradient(90deg, rgb(var(--shade) / .95), rgb(var(--shade) / .76) 42%, transparent 74%);
+  }
+}
+@media (max-width: 760px) {
+  .scene { --art-height: clamp(232px, 77vw, 410px) }
+  .scene:not([data-overlay="interlude"]) .media {
+    height: var(--art-height);
+    mask-image: linear-gradient(black 68%, transparent);
+  }
+  .media > :is(img,video) { object-position: var(--mobile-focus) }
+  .scene:not([data-overlay="interlude"]) .media::after { background: none }
+  .scene[data-overlay="opening"] .media::after { background: linear-gradient(transparent 72%, var(--bg)) }
+  .scene[data-overlay="opening"] .media { top: var(--nav) }
+  .scene:not([data-overlay="interlude"]) > .section:first-of-type,
+  .scene > .case { padding-top: calc(var(--art-height) + 8px) }
+  .scene[data-overlay="interlude"] .media::after { background: rgb(var(--shade) / .66) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene .media { position: absolute }
+}

@@ -1,17 +1,15 @@
-import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   Check,
   Copy,
-  Globe,
   Mail,
   MapPin,
   Phone,
   Send,
 } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
-import { fadeUpVariant, VIEWPORT_ONCE } from "../utils/motion";
-import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
+import { SocialLinks, Resume, MagneticLink } from "./Actions";
+import Reveal from "./Reveal";
 import "./Contact.css";
 
 interface FormState {
@@ -33,13 +31,26 @@ export default function Contact() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [formError, setFormError] = useState<string | null>(null);
   const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState(false);
+  useEffect(() => {
+    if (!copiedLabel && !copyError) return;
+    const timer = setTimeout(() => {
+      setCopiedLabel(null);
+      setCopyError(false);
+    }, 2400);
+    return () => clearTimeout(timer);
+  }, [copiedLabel, copyError]);
 
-  const handleCopy = (value: string, label: string) => {
-    navigator.clipboard.writeText(value).then(() => {
+  async function handleCopy(value: string, label: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopyError(false);
       setCopiedLabel(label);
-      setTimeout(() => setCopiedLabel(null), 2200);
-    });
-  };
+    } catch {
+      setCopiedLabel(null);
+      setCopyError(true);
+    }
+  }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -67,9 +78,8 @@ export default function Contact() {
 
     window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
     setSubmittedNotice(
-      `Your email client is opening to send this message to ${personalInfo.email}.`
+      `Send the draft in your email app. If it didn’t open, email ${personalInfo.email} directly.`
     );
-    setForm(INITIAL_FORM);
   };
 
   const contactItems = [
@@ -78,139 +88,56 @@ export default function Contact() {
       label: "Email",
       value: personalInfo.email,
       href: `mailto:${personalInfo.email}`,
-      copyable: true,
     },
     {
       icon: Phone,
       label: "Phone",
       value: personalInfo.phone,
       href: `tel:${personalInfo.phone.replace(/\s+/g, "")}`,
-      copyable: true,
     },
     {
       icon: MapPin,
       label: "Location",
       value: personalInfo.location,
       href: undefined,
-      copyable: true,
     },
   ];
 
   return (
     <section id="contact" className="section">
-      <div className="section__container">
-        <motion.div
-          className="section__header"
-          variants={fadeUpVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-        >
-          <span className="section__eyebrow">Contact</span>
-          <h2 className="section__title">Let&apos;s Build Something Impactful</h2>
-          <p className="section__subtitle">
-            Open to full-stack engineering roles, conversational AI voice architecture, and multi-tenant SaaS builds.
-          </p>
-        </motion.div>
-
-        <div className="contact__layout">
-          {/* Left: Direct Channels & Profiles */}
-          <motion.div
-            className="contact__channels"
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-          >
-            {contactItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div className="contact__card glass-panel" key={item.label}>
-                  <div className="contact__card-icon">
-                    <Icon size={20} />
-                  </div>
-                  <div className="contact__card-info">
-                    <span className="contact__card-label">{item.label}</span>
-                    {item.href ? (
-                      <a href={item.href} className="contact__card-value">
-                        {item.value}
-                      </a>
-                    ) : (
-                      <span className="contact__card-value">{item.value}</span>
-                    )}
-                  </div>
-                  {item.copyable && (
-                    <button
-                      type="button"
-                      className="contact__copy-btn"
-                      onClick={() => handleCopy(item.value, item.label)}
-                      aria-label={`Copy ${item.label}`}
-                      title={`Copy ${item.label}`}
-                    >
-                      {copiedLabel === item.label ? <Check size={16} /> : <Copy size={16} />}
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-
-            <div className="contact__socials glass-panel">
-              <h3 className="contact__socials-title">Profiles &amp; Links</h3>
-              <div className="contact__socials-list">
-                <a
-                  href={personalInfo.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact__social-link"
-                >
-                  <LinkedInIcon size={16} />
-                  <span>LinkedIn</span>
-                </a>
-                <a
-                  href={personalInfo.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact__social-link"
-                >
-                  <GitHubIcon size={16} />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href={personalInfo.social.portfolio}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact__social-link"
-                >
-                  <Globe size={16} />
-                  <span>Live Portfolio</span>
-                </a>
+      <div className="wrap">
+        <Reveal>
+          <div className="eyebrow">Contact</div>
+          <h2>Let’s build what’s next.</h2>
+          <div className="contact-actions">
+            <MagneticLink className="primary" href={`mailto:${personalInfo.email}`}>
+              Email me <Mail size={18} />
+            </MagneticLink>
+            <Resume />
+          </div>
+        </Reveal>
+        <div className="contact-layout">
+          <div>
+            {contactItems.map(({ icon: Icon, label, value, href }) => (
+              <div className="channel" key={label}>
+                <Icon size={18} />
+                {href ? <a href={href}>{value}</a> : <span>{value}</span>}
+                <button onClick={() => handleCopy(value, label)} aria-label={`Copy ${label}`}>
+                  {copiedLabel === label ? <Check size={16} /> : <Copy size={16} />}
+                </button>
               </div>
-            </div>
-          </motion.div>
-
-          {/* Right: Glassmorphic Contact Form */}
-          <motion.form
-            className="contact__form glass-panel"
-            onSubmit={handleSubmit}
-            noValidate
-            variants={fadeUpVariant}
-            custom={0.1}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-          >
-            <h3 className="contact__form-title">Send a Direct Message</h3>
-            <p className="contact__form-subtitle">
-              Share your project goals or opportunity details — messages open cleanly in your mail client.
-            </p>
-
+            ))}
+            <SocialLinks />
+            <p role="status">{copyError ? "Copy unavailable. Select the text to copy it manually." : copiedLabel && `${copiedLabel} copied`}</p>
+          </div>
+          <form className="contact__form" onSubmit={handleSubmit} noValidate>
             <div className="contact__form-row">
               <div className="contact__field">
                 <label htmlFor="contact-name" className="contact__label">
                   Name
                 </label>
                 <input
-                  id="contact-name"
+                  id="contact-name" autoComplete="name"
                   type="text"
                   className="contact__input"
                   placeholder="Your name"
@@ -225,7 +152,7 @@ export default function Contact() {
                   Email
                 </label>
                 <input
-                  id="contact-email"
+                  id="contact-email" autoComplete="email"
                   type="email"
                   className="contact__input"
                   placeholder="you@company.com"
@@ -280,19 +207,12 @@ export default function Contact() {
               </p>
             )}
 
-            <button type="submit" className="contact__submit">
+            <button type="submit" className="button primary">
               <Send size={16} />
-              <span>Send Message</span>
+              <span>Open email draft</span>
             </button>
-          </motion.form>
+          </form>
         </div>
-
-        {copiedLabel && (
-          <div className="contact__toast glass-panel" role="status" aria-live="polite">
-            <Check size={15} />
-            <span>{copiedLabel} copied to clipboard</span>
-          </div>
-        )}
       </div>
     </section>
   );

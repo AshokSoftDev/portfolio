@@ -1,0 +1,25 @@
+.systems-caption { margin-block: 1.5rem; max-width: 47ch; font-size: 1.08rem }
+.pipeline { margin-top: 2.5rem }
+.signal { width: 100% }
+.signal path { transition: opacity .26s ease-out }
+.stage-options { display: grid; grid-template-columns: repeat(4, 1fr) }
+.stage-options button {
+  font: 500 clamp(.92rem, 1.25vw, 1.25rem) var(--display);
+  border-bottom: 2px solid var(--line);
+  padding-block: 1rem;
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.stage-options span { display: block; color: var(--accent); font: .75rem var(--mono); margin-bottom: 8px }
+.stage-options button:hover, .stage-options button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: #7950f214 }
+#stage-detail { margin-top: 2rem; min-height: 10rem }
+@media (prefers-reduced-motion: no-preference) {
+  #stage-detail > div { animation: stage-in .28s var(--ease) }
+  @keyframes stage-in { from { opacity: .8; transform: translateY(5px) } }
+}
+#stage-detail strong { font-weight: 500; color: var(--ice) }
+#stage-detail p { margin-top: .65rem }
+@media (max-width: 480px) {
+  .stage-options { grid-template-columns: repeat(2, 1fr) }
+  .stage-options span { display: inline; margin-right: 6px }
+  #stage-detail { min-height: 12rem }
+}

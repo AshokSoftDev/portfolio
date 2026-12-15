@@ -1,10 +1,36 @@
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 import { defineConfig } from "vite";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+import { coreFallback, createManifest } from "./src/data/manifest.ts";
 
-// https://vite.dev/config/
+const mediaFiles = ["images", "posters", "videos"].flatMap((folder) =>
+  readdirSync(join("public", "assets", folder))
+    .filter((file) => /\.(webp|webm|mp4)$/.test(file))
+    .map((file) => `/assets/${folder}/${file}`)
+);
+
+const manifest = createManifest(mediaFiles);
+const heroPreloads = manifest.hero.poster
+  ? [{ href: manifest.hero.poster, media: "all" }]
+  : [
+      { href: coreFallback.mobile, media: coreFallback.media },
+      { href: coreFallback.desktop, media: "not all and " + coreFallback.media },
+    ];
+
 export default defineConfig({
+  define: { __MEDIA_MANIFEST__: JSON.stringify(manifest) },
   plugins: [
+    {
+      name: "preload-hero",
+      transformIndexHtml() {
+        return heroPreloads.map(source => ({
+          tag: "link",
+          attrs: { rel: "preload", as: "image", fetchpriority: "high", ...source },
+        }));
+      },
+    },
     react(),
     babel({ presets: [reactCompilerPreset()] }),
   ],

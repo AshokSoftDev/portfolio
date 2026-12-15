@@ -1,173 +1,76 @@
-import { useState, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { useTheme } from "../context/useTheme";
+import { useEffect, useRef, useState } from "react";
+import { useProgress } from "../utils/useProgress";
+import { useScroll } from "framer-motion";
+import { usePlayback } from "../context/playback";
+import { ArrowUpRight, Menu, Pause, Play, X } from "lucide-react";
+import { useQuery } from "../utils/visibility";
 import { personalInfo } from "../data/portfolioData";
 import "./Navbar.css";
 
-const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
-];
+const sections = ["About", "Experience", "Projects", "Systems", "Skills", "Education"];
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [open, setOpen] = useState(false);
+  const mobile = useQuery("(max-width: 940px)");
+  const [active, setActive] = useState("");
+  const { paused, toggle, staticOnly } = usePlayback();
+  const { scrollYProgress } = useScroll();
+  const progress = useProgress(scrollYProgress);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.querySelector(item.href)).filter(
-      Boolean
-    ) as Element[];
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`);
-          }
-        });
-      },
-      { rootMargin: "-38% 0px -54% 0px" }
-    );
-
-    sections.forEach((section) => observer.observe(section));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+    }, { rootMargin: "-20% 0px -60%" });
+    document.querySelectorAll("main section[id]").forEach(section => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
-  const handleNavClick = (href: string) => {
-    setMobileOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const nextThemeLabel = `Switch to ${theme === "dark" ? "light" : "dark"} mode`;
+  const links = (
+    <ul id="navigation" className={open ? "open" : ""}>
+      {sections.map(label => {
+        const id = label.toLowerCase();
+        return <li key={id}><a href={`#${id}`} aria-current={active === id ? "location" : undefined}
+          onClick={() => setOpen(false)}>{label}</a></li>;
+      })}
+    </ul>
+  );
 
   return (
-    <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-      <nav className="navbar__inner glass-panel" aria-label="Primary navigation">
-        <a
-          className="navbar__logo"
-          href="#hero"
-          onClick={(e) => {
-            e.preventDefault();
-            setMobileOpen(false);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-        >
-          <span className="navbar__logo-badge">{personalInfo.initials}</span>
-          <span className="navbar__logo-text">
-            {personalInfo.name}
-            <span className="navbar__logo-dot" aria-hidden="true" />
-          </span>
+    <header className="navbar" onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }} onKeyDown={event => {
+      if (open && event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    }}>
+      <nav className="wrap" aria-label="Primary">
+        <a className="brand" href="#hero" onClick={() => setOpen(false)}>
+          <svg width="39" height="36" viewBox="0 0 39 36" fill="currentColor" aria-hidden="true">
+            <path d="M0 32 16 3h7L7.5 32Z"/>
+            <path fill="#9575ff" d="m12 32 12.9-24 14 24h-8.1L25 21.4 19.6 32Z"/>
+          </svg>
+          {personalInfo.name}
         </a>
-
-        {/* Desktop Links */}
-        <ul className="navbar__links">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.href;
-            return (
-              <li key={item.href}>
-                <a
-                  className={`navbar__link ${isActive ? "navbar__link--active" : ""}`}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      className="navbar__link-pill"
-                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    />
-                  )}
-                  <span className="navbar__link-label">{item.label}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="navbar__actions">
-          <button
-            id="theme-toggle"
-            type="button"
-            className="navbar__theme-btn"
-            onClick={toggleTheme}
-            aria-label={nextThemeLabel}
-            title={nextThemeLabel}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={theme}
-                initial={{ opacity: 0, rotate: -30, scale: 0.7 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 30, scale: 0.7 }}
-                transition={{ duration: 0.18 }}
-                className="navbar__theme-icon"
-              >
-                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-              </motion.span>
-            </AnimatePresence>
-            <span className="navbar__theme-text">
-              {theme === "dark" ? "Light" : "Dark"}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="navbar__hamburger"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+        {!mobile && links}
+        <div className="nav-actions">
+          {!staticOnly && (
+            <button className="motion-toggle" onClick={toggle}
+              aria-label={paused ? "Resume background motion" : "Pause background motion"}
+              title={paused ? "Resume background motion" : "Pause background motion"}>
+              {paused ? <Play size={16} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
+            </button>
+          )}
+          <a className="button" href="#contact" onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight size={17} /></a>
+          <button className="menu" ref={trigger} aria-expanded={open} aria-controls="navigation"
+            onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>
+            {open ? <X /> : <Menu />}
           </button>
         </div>
+        {mobile && links}
       </nav>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.ul
-            className="navbar__mobile glass-panel"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <a
-                  className={`navbar__mobile-link ${
-                    activeSection === item.href ? "navbar__mobile-link--active" : ""
-                  }`}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
+      <div ref={progress} aria-hidden="true" className="scroll-progress" />
     </header>
   );
 }
