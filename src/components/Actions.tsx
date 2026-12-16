@@ -18,7 +18,7 @@ export function MagneticLink({ className = "", ...props }: ComponentProps<"a">) 
 }
 
 export function Resume() {
-  return <MagneticLink href="/Ashok-S-Resume.pdf" download>
+  return <MagneticLink href="/Ashok_S_Full_Stack_Developer.pdf" download>
     Download Resume <Download size={17} />
   </MagneticLink>;
 }
