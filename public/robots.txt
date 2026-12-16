@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ashok-portfolio-sand.vercel.app/sitemap.xml

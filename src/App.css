@@ -1,33 +1,10 @@
-/* ═══════════════════════════════════════════════════════════════════════
-   APP SHELL
-   ═══════════════════════════════════════════════════════════════════════ */
-
-.app {
-  position: relative;
-  min-height: 100vh;
-  isolation: isolate;
-}
-
-.app__main {
-  position: relative;
-  z-index: 1;
-}
-
 .skip-link {
   position: fixed;
-  top: -100px;
-  left: 16px;
-  z-index: 2000;
-  padding: 10px 18px;
-  border-radius: 10px;
-  background: var(--accent-primary);
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.2s ease, top 0.2s ease;
-}
-
-.skip-link:focus {
   top: 16px;
+  left: 16px;
+  z-index: 20;
+  padding: 10px 18px;
+  background: var(--surface);
+  transform: translateY(-150%);
 }
+.skip-link:focus { transform: none }

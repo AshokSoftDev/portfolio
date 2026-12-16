@@ -1,123 +1,97 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Bot, ExternalLink, Mic, PhoneCall, Sparkles } from "lucide-react";
-import { featuredProjects } from "../data/portfolioData";
-import {
-  fadeUpVariant,
-  staggerContainerVariant,
-  staggerItemVariant,
-  VIEWPORT_ONCE,
-} from "../utils/motion";
-import TiltCard from "./TiltCard";
+import { ArrowDown, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { assets } from "../data/assets";
+import { featuredProjects, type ProjectItem } from "../data/portfolioData";
+import CinematicMedia from "./CinematicMedia";
+import ProjectArt from "./ProjectArt";
+import Reveal from "./Reveal";
 import "./Projects.css";
 
-const PROJECT_ICONS = {
-  primetalk: Bot,
-  primevoice: PhoneCall,
-  scribe4me: Mic,
-} as const;
+function TechnicalDetails({ project }: { project: ProjectItem }) {
+  return (
+    <details className="disclosure">
+      <summary aria-label={`Technical details for ${project.title}`}>Technical details <Plus size={21} /></summary>
+      <h4>Engineering challenge</h4>
+      <p>{project.challenge}</p>
+      <ol className="workflow" aria-label="Illustrative workflow">
+        {project.architectureTags.map((step, i) =>
+          <li key={step}>{i > 0 && <ArrowRight size={14} />}{step}</li>
+        )}
+      </ol>
+      <h4>My contributions</h4>
+      <ul className="contributions">{project.highlights.map(line => <li key={line}>{line}</li>)}</ul>
+    </details>
+  );
+}
+
+function CaseStudy({ project, index }: { project: ProjectItem; index: number }) {
+  const suite = project.id === "scribe4me";
+  const next = featuredProjects[index + 1];
+  return (
+    <article aria-labelledby={`${project.id}-title`}>
+      <CinematicMedia scene={project.id} fallback={<ProjectArt id={project.id} />}>
+        <div className="case wrap" id={assets[project.id].sectionId}>
+          <div className="case-copy">
+            <Reveal>
+              <div className="eyebrow">Case study / 0{index + 1}</div>
+              <h3 id={`${project.id}-title`}>{project.title}</h3>
+              <p className="case-subtitle">{project.subtitle}</p>
+            </Reveal>
+            <Reveal delay={.05}>
+              <p>{project.problem}</p>
+              <p>{project.description}</p>
+            </Reveal>
+            <Reveal delay={.1}>
+              <ul className="stack">{project.techStack.map(tech => <li key={tech}>{tech}</li>)}</ul>
+            </Reveal>
+            {!suite && <TechnicalDetails project={project} />}
+            <div className="case-links">
+              {project.domainUrl && <a href={project.domainUrl} target="_blank" rel="noreferrer">
+                {project.domainLabel} <ArrowUpRight size={16} />
+              </a>}
+              {suite && <a href="#voiceehr">Explore the clinical workflow <ArrowDown size={16} /></a>}
+              {next && <a href={`#${next.id}`}>Next project <ArrowDown size={16} /></a>}
+            </div>
+          </div>
+        </div>
+      </CinematicMedia>
+      {suite && (
+        <CinematicMedia scene="voiceehr" fallback={<ProjectArt id="scribe4me" />}>
+          <div className="case wrap" id={assets.voiceehr.sectionId}>
+            <div className="case-copy">
+              <Reveal>
+                <div className="eyebrow">{project.title}</div>
+                <h4>From audio to SOAP notes.</h4>
+                <p>For Scribe4me and VoiceEHR, I connected the live recording to the appointment so the transcript could be organized into a structured clinical note.</p>
+              </Reveal>
+              <TechnicalDetails project={project} />
+              <div className="case-links"><a href="#systems">Explore the pipeline <ArrowDown size={16} /></a></div>
+            </div>
+          </div>
+        </CinematicMedia>
+      )}
+    </article>
+  );
+}
 
 export default function Projects() {
   return (
-    <section id="projects" className="section">
-      <div className="section__container">
-        <motion.div
-          className="section__header"
-          variants={fadeUpVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-        >
-          <span className="section__eyebrow">Featured Projects</span>
-          <h2 className="section__title">Production Platforms &amp; Voice AI Systems</h2>
-          <p className="section__subtitle">
-            Real-world enterprise architectures combining multi-tenant isolation, cloud telephony, and conversational AI.
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="projects__grid"
-          variants={staggerContainerVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-        >
-          {featuredProjects.map((project, index) => {
-            const Icon = PROJECT_ICONS[project.id];
-            const isFlagship = index === 0;
-
-            return (
-              <motion.div
-                key={project.id}
-                className={isFlagship ? "projects__item projects__item--featured" : "projects__item"}
-                variants={staggerItemVariant}
-              >
-                <TiltCard maxTilt={5} className="projects__tilt-shell">
-                  <article className="projects__card glass-panel">
-                    <div className="projects__card-head">
-                      <div className="projects__icon-wrap">
-                        <Icon size={22} />
-                      </div>
-
-                      <div className="projects__title-group">
-                        <div className="projects__title-row">
-                          <h3 className="projects__title">{project.title}</h3>
-                          {project.domainLabel && project.domainUrl && (
-                            <a
-                              href={project.domainUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="projects__domain-link"
-                              aria-label={`Visit ${project.domainLabel}`}
-                            >
-                              <span>{project.domainLabel}</span>
-                              <ExternalLink size={13} />
-                            </a>
-                          )}
-                        </div>
-                        <p className="projects__subtitle">{project.subtitle}</p>
-                      </div>
-                    </div>
-
-                    <p className="projects__description">{project.description}</p>
-
-                    <div className="projects__impact">
-                      <Sparkles size={15} className="projects__impact-icon" />
-                      <span>
-                        <strong>Impact:</strong> {project.impact}
-                      </span>
-                    </div>
-
-                    <div className="projects__arch-tags" aria-label="Architecture tags">
-                      {project.architectureTags.map((tag) => (
-                        <span className="projects__arch-tag" key={tag}>
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <ul className="projects__highlights">
-                      {project.highlights.map((item) => (
-                        <li className="projects__highlight" key={item}>
-                          <ArrowRight size={15} className="projects__bullet-icon" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="projects__tech-stack" aria-label="Technology stack">
-                      {project.techStack.map((tech) => (
-                        <span className="projects__tech-badge" key={tech}>
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                </TiltCard>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-      </div>
+    <section id="projects">
+      <CinematicMedia scene="transition">
+        <div className="wrap project-index">
+          <Reveal>
+            <div className="eyebrow">Featured projects</div>
+            <h2>Selected work.</h2>
+          </Reveal>
+          <nav aria-label="Case studies">
+            {featuredProjects.map((project, index) => (
+              <a key={project.id} href={`#${project.id}`}>
+                <span>0{index + 1}</span>{project.title}<ArrowDown size={15} />
+              </a>
+            ))}
+          </nav>
+        </div>
+      </CinematicMedia>
+      {featuredProjects.map((project, index) => <CaseStudy key={project.id} project={project} index={index} />)}
     </section>
   );
 }

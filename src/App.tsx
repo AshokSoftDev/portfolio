@@ -1,11 +1,11 @@
-import { MotionConfig } from "framer-motion";
-import AmbientBackground from "./components/AmbientBackground";
+import PlaybackProvider from "./context/PlaybackProvider";
+import CinematicMedia from "./components/CinematicMedia";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import SectionDivider from "./components/SectionDivider";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
+import Systems from "./components/Systems";
 import Skills from "./components/Skills";
 import Education from "./components/Education";
 import Contact from "./components/Contact";
@@ -14,33 +14,26 @@ import "./App.css";
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="app">
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-
-        <AmbientBackground />
-        <Navbar />
-
-        <main id="main-content" className="app__main">
-          <Hero />
-          <SectionDivider />
+    <PlaybackProvider>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <Navbar />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <CinematicMedia scene="workspace">
           <About />
-          <SectionDivider />
           <Experience />
-          <SectionDivider />
-          <Projects />
-          <SectionDivider />
+        </CinematicMedia>
+        <Projects />
+        <CinematicMedia scene="systems">
+          <Systems />
           <Skills />
-          <SectionDivider />
-          <Education />
-          <SectionDivider />
+        </CinematicMedia>
+        <Education />
+        <CinematicMedia scene="contact" fallback={<div className="portal-light" />}>
           <Contact />
-        </main>
-
-        <Footer />
-      </div>
-    </MotionConfig>
+        </CinematicMedia>
+      </main>
+      <Footer />
+    </PlaybackProvider>
   );
 }
